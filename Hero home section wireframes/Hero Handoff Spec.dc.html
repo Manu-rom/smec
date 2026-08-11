@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<template id="__bundler_thumbnail" data-bg-color="#f2efe8">
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="14" width="80" height="92" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="32" y="30" width="40" height="6" fill="#d4342c"/>
+<rect x="32" y="44" width="56" height="4" fill="#1a1a1a"/>
+<rect x="32" y="54" width="56" height="4" fill="#1a1a1a"/>
+<rect x="32" y="64" width="40" height="4" fill="#1a1a1a"/>
+<rect x="32" y="78" width="56" height="4" fill="#cccccc"/>
+<rect x="32" y="86" width="56" height="4" fill="#cccccc"/>
+</svg>
+</template>
+<style>doc-page:not(:defined){visibility:hidden}</style>
+<script src="./doc-page.js"></script>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;color:#1a1a1a}
+h1,h2,h3{text-wrap:balance}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 20px}
+th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f4f2ec;font-weight:600}
+code{background:#f4f2ec;padding:1px 5px;border-radius:3px;font-size:12px}
+.tag{display:inline-block;background:#1a1a1a;color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;margin-right:8px}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:6px;border:1px solid rgba(0,0,0,.15)}
+</style>
+</helmet>
+<doc-page margin="0.85in">
+
+<span class="tag">HANDOFF</span><span style="font-size:13px;color:#666">Direction 1b — Split hero, headline+CTA left / card carousel right</span>
+<h1 style="margin:10px 0 4px;font-size:28px">Hero Home Section — Figma Build Spec</h1>
+<p style="color:#666;margin:0 0 24px">SMEC dealer network finder. Reference wireframe: Hero Wireframes.dc.html, option 1b.</p>
+
+<h2 style="font-size:18px;border-bottom:2px solid #1a1a1a;padding-bottom:6px">1. Frames &amp; grid</h2>
+<table>
+<tr><th>Frame</th><th>Size</th><th>Grid</th></tr>
+<tr><td>Desktop</td><td>1440 × 720 (hero section height, auto)</td><td>12 col, 24px gutter, 80px side margin</td></tr>
+<tr><td>Mobile</td><td>390 × auto</td><td>4 col, 16px gutter, 20px side margin</td></tr>
+</table>
+
+<h2 style="font-size:18px;border-bottom:2px solid #1a1a1a;padding-bottom:6px">2. Layout structure</h2>
+<p><strong>Desktop</strong> — two-column split, ~40/60 width. Left column: eyebrow label, H1 (2 lines), subhead, geolocation pill button, secondary link list. Right column: section label + arrow nav, 3-card row (1 full + 1 full + 1 partially cropped to hint scroll), dot pagination + "tutte le sedi" link below.</p>
+<p><strong>Mobile</strong> — single column, stacked. Eyebrow → H1 → subhead → geolocation pill (full width tappable) → 1 featured card (full width) → pagination dots + arrows → "tutte le sedi" CTA (full-width button).</p>
+
+<h2 style="font-size:18px;border-bottom:2px solid #1a1a1a;padding-bottom:6px">3. Component inventory</h2>
+<table>
+<tr><th>Component</th><th>Desktop spec</th><th>Mobile spec</th><th>Notes</th></tr>
+<tr><td>Eyebrow label</td><td>12px uppercase, letter-spacing 0.08em</td><td>same</td><td>red dot marker + text</td></tr>
+<tr><td>H1</td><td>44–56px / 1.1 line-height, 2 lines</td><td>28–32px</td><td>mixed weight: brand word bold accent color, rest regular</td></tr>
+<tr><td>Subhead</td><td>16px, 60% opacity fg</td><td>15px</td><td>max 2 lines</td></tr>
+<tr><td>Geoloc pill CTA</td><td>height 44px, radius 22px, pin icon + "Trova la sede più vicina"</td><td>height 44px, full width</td><td>outline style, red border, fills solid on hover</td></tr>
+<tr><td>Location card</td><td>~220×280px, image 3:2 top, badge overlay top-left, name + address + arrow CTA</td><td>full width, image 16:9</td><td>badge: "SEDE PRINCIPALE" red fill / "SMEC POINT" dark fill</td></tr>
+<tr><td>Nav arrows</td><td>40px circular buttons, prev outline / next solid red</td><td>same, below cards</td><td>disable prev on first card</td></tr>
+<tr><td>Pagination dots</td><td>4 dots, active = red pill 24px, inactive = 8px grey</td><td>same, centered</td><td></td></tr>
+<tr><td>"Tutte le sedi" link</td><td>text link + arrow, right-aligned</td><td>full-width red button</td><td>mobile promotes to primary button</td></tr>
+</table>
+
+<h2 style="font-size:18px;border-bottom:2px solid #1a1a1a;padding-bottom:6px">4. Spacing</h2>
+<table>
+<tr><th>Token</th><th>Value</th></tr>
+<tr><td>Section vertical padding</td><td>desktop 96px / mobile 48px</td></tr>
+<tr><td>Left/right column gap (desktop)</td><td>64px</td></tr>
+<tr><td>Card gap</td><td>20px</td></tr>
+<tr><td>Text block gap</td><td>16px between eyebrow/H1/subhead/CTA</td></tr>
+</table>
+
+<h2 style="font-size:18px;border-bottom:2px solid #1a1a1a;padding-bottom:6px">5. Color &amp; type (placeholder — swap for brand tokens)</h2>
+<p><span class="swatch" style="background:#0d0d0d"></span>Background dark <code>#0d0d0d</code> &nbsp; <span class="swatch" style="background:#d4342c"></span>Accent red <code>#d4342c</code> &nbsp; <span class="swatch" style="background:#ffffff"></span>Foreground <code>#ffffff</code></p>
+<p style="font-size:13px;color:#666">Typeface: match brand system (reference used a bold grotesk for headings, regular weight for body). Confirm against SMEC brand guidelines before final type choice.</p>
+
+<h2 style="font-size:18px;border-bottom:2px solid #1a1a1a;padding-bottom:6px">6. Interaction notes</h2>
+<ul style="font-size:14px;line-height:1.6">
+<li>Geolocation CTA triggers browser location permission → sorts/filters cards by nearest distance, updates count label.</li>
+<li>Card row is a controlled carousel: arrow buttons and swipe (mobile) advance by 1 card; dots jump to a set.</li>
+<li>Cards link through to individual location detail pages.</li>
+</ul>
+
+<h2 style="font-size:18px;border-bottom:2px solid #1a1a1a;padding-bottom:6px">7. Assets needed</h2>
+<p style="font-size:14px">4+ dealership location photos (3:2 desktop / 16:9 mobile crop), SMEC logo mark, pin/location icon, arrow icon.</p>
+
+</doc-page>
+
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;background:#0a0a0a;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#e0332a}
+a:hover{color:#ff4a3f}
+</style>
+</helmet>
+
+<div style="background:#0a0a0a;padding:{{ topPad }};min-height:100vh;box-sizing:border-box;">
+  <div style="max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:{{ headerGap }};">
+
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;">
+        <div style="display:flex;align-items:center;gap:2px;background:#fff;border-radius:4px;padding:4px 8px;">
+          <span style="font:800 15px 'Inter',sans-serif;color:#0a0a0a;letter-spacing:-0.02em;">SMEC</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div style="width:24px;height:2px;background:#fff;"></div>
+          <div style="width:24px;height:2px;background:#fff;"></div>
+          <div style="width:24px;height:2px;background:#fff;"></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="display:flex;flex-direction:column;gap:14px;padding:{{ textPad }};">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:7px;height:7px;border-radius:50%;background:#e0332a;flex:none;"></div>
+        <span style="font:600 {{ eyebrowSize }} 'Inter',sans-serif;letter-spacing:0.1em;color:#e0332a;text-transform:uppercase;">La rete SMEC</span>
+      </div>
+      <h1 style="margin:0;font:800 {{ h1Size }}/1.08 'Inter',sans-serif;color:#fff;letter-spacing:-0.01em;">
+        Trova la sede SMEC<br><span style="color:rgba(255,255,255,.35)">più vicina a te.</span>
+      </h1>
+      <p style="margin:0;font:400 {{ subSize }}/1.5 'Inter',sans-serif;color:rgba(255,255,255,.65);max-width:520px;">
+        Un unico modo di vivere l'auto.<br>Più sedi, la stessa esperienza SMEC.
+      </p>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:{{ textPad }};">
+      <div style="font:600 15px 'Inter',sans-serif;color:rgba(255,255,255,.5);">
+        <span style="color:#e0332a;">{{ indexLabel }}</span> &nbsp;—&nbsp; 04
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="{{ onPrev }}" style="width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;">←</button>
+        <button onclick="{{ onNext }}" style="width:44px;height:44px;border-radius:50%;border:none;background:#e0332a;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;">→</button>
+      </div>
+    </div>
+
+    <div style="overflow:hidden;padding:{{ textPad }};">
+      <div ref="{{ trackRef }}" style="display:flex;gap:20px;transition:transform 0.4s ease;transform:translateX({{ trackOffset }});">
+        <sc-for list="{{ locations }}" as="loc" hint-placeholder-count="4">
+          <div style="flex:none;width:{{ cardWidth }};display:flex;flex-direction:column;gap:14px;">
+            <div style="position:relative;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;">
+              <image-slot id="{{ loc.id }}" shape="rect" placeholder="{{ loc.placeholder }}"></image-slot>
+              <div style="position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:20px;font:700 11px 'Inter',sans-serif;letter-spacing:0.03em;text-transform:uppercase;pointer-events:none;background:{{ loc.badgeBg }};color:{{ loc.badgeColor }};">
+                {{ loc.badge }}
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <h3 style="margin:0;font:700 20px 'Inter',sans-serif;color:#fff;letter-spacing:0.01em;">{{ loc.city }}</h3>
+              <div style="display:flex;gap:7px;align-items:flex-start;">
+                <span style="color:#e0332a;font-size:13px;line-height:1.5;">📍</span>
+                <div style="font:400 13px/1.5 'Inter',sans-serif;color:rgba(255,255,255,.55);">
+                  {{ loc.street }}<br>{{ loc.cap }}
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+                <span style="font:600 13px 'Inter',sans-serif;color:#fff;">Scopri la sede</span>
+                <div style="width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;color:#0a0a0a;flex:none;">→</div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:{{ footGap }};padding:{{ textPad }};">
+      <div style="display:flex;justify-content:center;gap:6px;">
+        <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="4">
+          <div style="width:{{ dot.w }};height:6px;border-radius:3px;background:{{ dot.bg }};transition:width .3s ease;"></div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        <a href="#" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#e0332a;color:#fff;font:600 15px 'Inter',sans-serif;padding:15px;border-radius:12px;text-decoration:none;">Tutte le sedi <span>→</span></a>
+      </sc-if>
+      <sc-if value="{{ !isMobile }}" hint-placeholder-val="{{ true }}">
+        <a href="#" style="align-self:flex-end;display:flex;align-items:center;gap:8px;color:#e0332a;font:600 15px 'Inter',sans-serif;text-decoration:none;">Tutte le sedi <span>→</span></a>
+      </sc-if>
+    </div>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { width: 1440, index: 0, step: 0 };
+  trackRef = React.createRef();
+
+  componentDidMount() {
+    this.onResize = () => {
+      this.setState({ width: window.innerWidth }, () => this.measure());
+    };
+    window.addEventListener('resize', this.onResize);
+    this.onResize();
+    setTimeout(() => this.measure(), 50);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+  }
+  measure() {
+    const track = this.trackRef.current;
+    if (!track || !track.children[0]) return;
+    const card = track.children[0];
+    const step = card.offsetWidth + 20;
+    if (step && step !== this.state.step) this.setState({ step });
+  }
+
+  renderVals() {
+    const isMobile = this.props.forceMobile ?? (this.state.width < 768);
+    const locations = [
+      { id: 'loc-gioia', city: 'GIOIA TAURO', street: 'Via Nazionale, 18', cap: '89013 Gioia Tauro (RC)', badge: 'SEDE PRINCIPALE', badgeBg: '#e0332a', badgeColor: '#fff', placeholder: 'Foto sede Gioia Tauro' },
+      { id: 'loc-reggio', city: 'REGGIO CALABRIA', street: 'Via Sbarre Inferiori, 452', cap: '89129 Reggio Calabria (RC)', badge: 'SMEC POINT', badgeBg: 'rgba(0,0,0,.6)', badgeColor: '#fff', placeholder: 'Foto sede Reggio Calabria' },
+      { id: 'loc-cosenza', city: 'COSENZA', street: 'Via degli Stadi, 23', cap: '87100 Cosenza (CS)', badge: 'SMEC POINT', badgeBg: 'rgba(0,0,0,.6)', badgeColor: '#fff', placeholder: 'Foto sede Cosenza' },
+      { id: 'loc-catanzaro', city: 'CATANZARO', street: 'Viale Magna Grecia', cap: '88100 Catanzaro (CZ)', badge: 'SMEC POINT', badgeBg: 'rgba(0,0,0,.6)', badgeColor: '#fff', placeholder: 'Foto sede Catanzaro' }
+    ];
+    const total = locations.length;
+    const perView = isMobile ? 1 : 3;
+    const maxIndex = Math.max(0, total - perView);
+    const index = Math.min(this.state.index, maxIndex);
+    const cardWidth = isMobile ? '100%' : 'calc((100% - 40px) / 3)';
+
+    const onPrev = () => this.setState(s => ({ index: Math.max(0, s.index - 1) }), () => this.measure());
+    const onNext = () => this.setState(s => ({ index: Math.min(maxIndex, s.index + 1) }), () => this.measure());
+
+    const dots = locations.map((_, i) => ({ w: i === index ? '24px' : '8px', bg: i === index ? '#e0332a' : 'rgba(255,255,255,.25)' }));
+
+    return {
+      isMobile,
+      trackRef: this.trackRef,
+      topPad: isMobile ? '28px 0 32px' : '72px 0 96px',
+      headerGap: isMobile ? '24px' : '40px',
+      textPad: isMobile ? '0 20px' : '0 24px',
+      eyebrowSize: isMobile ? '12px' : '13px',
+      h1Size: isMobile ? '30px' : '48px',
+      subSize: isMobile ? '15px' : '17px',
+      footGap: isMobile ? '18px' : '20px',
+      indexLabel: String(index + 1).padStart(2, '0'),
+      locations,
+      cardWidth,
+      trackOffset: `-${index * this.state.step}px`,
+      dots,
+      onPrev,
+      onNext
+    };
+  }
+}
+
+</script>
+</body>
+</html>

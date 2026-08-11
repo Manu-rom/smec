@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<style>body{margin:0;background:#1a1a1a;display:flex;justify-content:center;padding:40px 0}</style>
+</helmet>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" title="SMEC" hint-size="390,844">
+  <div style="height:100%;overflow-y:auto;background:#0a0a0a;">
+    <dc-import name="SMEC Hero" force-mobile="{{ true }}" hint-size="390,900"></dc-import>
+  </div>
+</x-import>
+
+</x-dc>
+</body>
+</html>
